@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مواعيد المباريات وأين تشاهد</title>
+<meta name="description" content="مواعيد مباريات اليوم بتوقيت بلدك مع القنوات الناقلة الرسمية.">
+
+<!-- Google AdSense site connection code -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2437899345670036"
+     crossorigin="anonymous"></script>
+
+<style>
+  :root { --bg:#0f1720; --card:#17212c; --text:#e8eef5; --muted:#9bb0c4; --accent:#2ecc71; --line:#243342; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  header { padding:20px 16px; border-bottom:1px solid var(--line); text-align:center; }
+  header h1 { margin:0; font-size:1.6rem; }
+  header p { margin:6px 0 0; color:var(--muted); }
+  main { max-width:860px; margin:0 auto; padding:16px; }
+  .ad { margin:16px 0; min-height:90px; border:1px dashed var(--line); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.85rem; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+  .filters button { background:var(--card); color:var(--text); border:1px solid var(--line); padding:8px 14px; border-radius:20px; cursor:pointer; font:inherit; }
+  .filters button.active { background:var(--accent); color:#06210f; border-color:var(--accent); font-weight:600; }
+  .match { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:10px 0; }
+  .league { color:var(--accent); font-size:.85rem; }
+  .teams { font-size:1.15rem; font-weight:700; margin:4px 0; }
+  .time { color:var(--muted); font-size:.95rem; }
+  .watch { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .watch a { background:#223446; color:var(--text); text-decoration:none; padding:6px 12px; border-radius:8px; font-size:.9rem; border:1px solid var(--line); }
+  .watch a:hover { border-color:var(--accent); }
+  .empty { text-align:center; color:var(--muted); padding:30px 0; }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; padding:24px 16px 40px; border-top:1px solid var(--line); margin-top:30px; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚽ مواعيد المباريات وأين تشاهد</h1>
+  <p>الأوقات تظهر تلقائياً بتوقيت جهازك — <span id="tz"></span></p>
+</header>
+
+<main>
+  <!-- AD SLOT 1: top banner -->
+  <div class="ad" id="ad-top">مساحة إعلان (أعلى الصفحة)</div>
+
+  <div class="filters" id="filters"></div>
+  <div id="list"></div>
+
+  <!-- AD SLOT 2: bottom banner -->
+  <div class="ad" id="ad-bottom">مساحة إعلان (أسفل الصفحة)</div>
+</main>
+
+<footer>
+  <p>هذا الموقع لا يبث أي مباريات. نعرض المواعيد ونوجّهك إلى القنوات والتطبيقات الرسمية الناقلة فقط.</p>
+  <p><a href="#">سياسة الخصوصية</a> · <a href="#">اتصل بنا</a></p>
+</footer>
+
+<script>
+/* ============================================================
+   EDIT THIS LIST DAILY. Fixtures below were collected on 29 Nov 2026.
+   - utc: match kickoff in UTC, ISO format (the site converts it to each visitor's time)
+   - channels: only OFFICIAL broadcasters/apps for the visitor's region
+   Always verify rights each season on the league's official site.
+   ============================================================ */
+// beIN SPORTS holds the exclusive rights for the Premier League, La Liga and the
+// Champions League across the MENA region (verify each season on beinsports.com).
+const BEIN = [
+  { name: "beIN SPORTS", url: "https://www.beinsports.com/" },
+  { name: "TOD by beIN", url: "https://www.beinsports.com/" }
+];
+
+const MATCHES = [
+  // ---- الدوري الإنجليزي الممتاز ----
+  { league: "الدوري الإنجليزي", home: "إيفرتون", away: "ليفربول", utc: "2026-11-29T12:00:00Z", channels: BEIN },
+  { league: "الدوري الإنجليزي", home: "برايتون", away: "نيوكاسل", utc: "2026-11-29T14:05:00Z", channels: BEIN },
+  { league: "الدوري الإنجليزي", home: "كريستال بالاس", away: "هال سيتي", utc: "2026-11-29T14:05:00Z", channels: BEIN },
+  { league: "الدوري الإنجليزي", home: "فولهام", away: "بورنموث", utc: "2026-11-29T14:05:00Z", channels: BEIN },
+  { league: "الدوري الإنجليزي", home: "سندرلاند", away: "توتنهام", utc: "2026-11-29T14:05:00Z", channels: BEIN },
+  { league: "الدوري الإنجليزي", home: "أرسنال", away: "مانشستر سيتي", utc: "2026-11-29T16:30:00Z", channels: BEIN },
+  { league: "الدوري الإنجليزي", home: "كوفنتري سيتي", away: "إبسويتش", utc: "2026-12-01T20:00:00Z", channels: BEIN },
+  { league: "الدوري الإنجليزي", home: "تشيلسي", away: "كريستال بالاس", utc: "2026-12-02T19:30:00Z", channels: BEIN },
+  { league: "الدوري الإنجليزي", home: "هال سيتي", away: "نوتنغهام فورست", utc: "2026-12-02T19:30:00Z", channels: BEIN },
+  { league: "الدوري الإنجليزي", home: "ليفربول", away: "سندرلاند", utc: "2026-12-02T19:30:00Z", channels: BEIN },
+
+  // ---- الدوري الإسباني ----
+  { league: "الدوري الإسباني", home: "فالنسيا", away: "أوساسونا", utc: "2026-11-29T13:00:00Z", channels: BEIN },
+  { league: "الدوري الإسباني", home: "ديبورتيفو لا كورونيا", away: "برشلونة", utc: "2026-11-29T15:15:00Z", channels: BEIN },
+  { league: "الدوري الإسباني", home: "سيلتا فيغو", away: "فياريال", utc: "2026-11-29T17:30:00Z", channels: BEIN },
+  { league: "الدوري الإسباني", home: "ريال سوسيداد", away: "إشبيلية", utc: "2026-11-29T20:00:00Z", channels: BEIN },
+  { league: "الدوري الإسباني", home: "إسبانيول", away: "خيتافي", utc: "2026-11-30T20:00:00Z", channels: BEIN },
+  { league: "الدوري الإسباني", home: "ألافيس", away: "إسبانيول", utc: "2026-12-04T20:00:00Z", channels: BEIN },
+  { league: "الدوري الإسباني", home: "راسينغ سانتاندير", away: "ديبورتيفو لا كورونيا", utc: "2026-12-05T13:00:00Z", channels: BEIN },
+  { league: "الدوري الإسباني", home: "رايو فاليكانو", away: "ليفانتي", utc: "2026-12-05T15:15:00Z", channels: BEIN },
+
+  // ---- دوري أبطال أوروبا ----
+  { league: "دوري أبطال أوروبا", home: "برشلونة", away: "مانشستر سيتي", utc: "2026-12-08T20:00:00Z", channels: BEIN },
+  { league: "دوري أبطال أوروبا", home: "أستون فيلا", away: "باريس سان جيرمان", utc: "2026-12-08T20:00:00Z", channels: BEIN },
+  { league: "دوري أبطال أوروبا", home: "مانشستر يونايتد", away: "لايبزيغ", utc: "2026-12-08T20:00:00Z", channels: BEIN },
+  { league: "دوري أبطال أوروبا", home: "بايرن ميونخ", away: "سلافيا براغ", utc: "2026-12-08T20:00:00Z", channels: BEIN },
+  { league: "دوري أبطال أوروبا", home: "نابولي", away: "كلوب بروج", utc: "2026-12-08T20:00:00Z", channels: BEIN },
+  { league: "دوري أبطال أوروبا", home: "روما", away: "سبورتينغ لشبونة", utc: "2026-12-08T20:00:00Z", channels: BEIN },
+  { league: "دوري أبطال أوروبا", home: "إيه إي كيه أثينا", away: "غلطة سراي", utc: "2026-12-08T20:00:00Z", channels: BEIN },
+  { league: "دوري أبطال أوروبا", home: "فياريال", away: "صباح", utc: "2026-12-08T17:45:00Z", channels: BEIN },
+  { league: "دوري أبطال أوروبا", home: "ريال بيتيس", away: "كومو", utc: "2026-12-09T17:45:00Z", channels: BEIN }
+];
+
+const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone;
+document.getElementById("tz").textContent = tzName;
+
+const fmt = new Intl.DateTimeFormat("ar", {
+  weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"
+});
+
+const leagues = ["الكل", ...new Set(MATCHES.map(m => m.league))];
+let current = "الكل";
+
+function renderFilters() {
+  const box = document.getElementById("filters");
+  box.innerHTML = "";
+  leagues.forEach(l => {
+    const b = document.createElement("button");
+    b.textContent = l;
+    if (l === current) b.className = "active";
+    b.onclick = () => { current = l; renderFilters(); renderList(); };
+    box.appendChild(b);
+  });
+}
+
+function renderList() {
+  const list = document.getElementById("list");
+  const items = MATCHES
+    .filter(m => current === "الكل" || m.league === current)
+    .sort((a, b) => new Date(a.utc) - new Date(b.utc));
+
+  if (!items.length) { list.innerHTML = '<div class="empty">لا توجد مباريات حالياً.</div>'; return; }
+
+  list.innerHTML = items.map((m, i) => `
+    <div class="match">
+      <div class="league">${m.league}</div>
+      <div class="teams">${m.home} × ${m.away}</div>
+      <div class="time">🕒 ${fmt.format(new Date(m.utc))}</div>
+      <div class="watch">
+        <span class="time">أين تشاهد:</span>
+        ${m.channels.map(c => `<a href="${c.url}" target="_blank" rel="noopener nofollow">${c.name}</a>`).join("")}
+      </div>
+    </div>
+    ${(i + 1) % 4 === 0 ? '<div class="ad">مساحة إعلان (داخل القائمة)</div>' : ''}
+  `).join("");
+}
+
+renderFilters();
+renderList();
+</script>
+</body>
+</html>
